@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>loading</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald&family=Sofia+Sans+Extra+Condensed:ital,wght@0,900;1,900&display=block" rel="stylesheet">
+<style>
+  /* Oswald is loaded in one weight on purpose: the bold lines are the browser's synthetic bold of the regular cut,
+     which is how the original posters were rendered.
+     Poster 941x1672 (9:16). Photo on top, typography below, set by code so Cyrillic is always correct.
+     Fonts: Druk Cyr if it is installed on this computer, otherwise the free Sofia Sans Extra Condensed. */
+  @font-face { font-family: "Head"; font-weight: 100 900; src: local("DrukCyr-Bold"); }
+  @font-face { font-family: "Accent"; font-weight: 100 900; font-style: italic; src: local("DrukCyr-HeavyItalic"); }
+  :root { --acc: #E8135F; --ink: #141014; --paper: #FFFFFF; --head: "Head", "Sofia Sans Extra Condensed", "Oswald", sans-serif;
+      --accent-font: "Accent", "Sofia Sans Extra Condensed", "Oswald", sans-serif; }
+  /* "font": "free" in creatives.json: ignore Druk even if installed, to see what a computer without it renders */
+  .free { --head: "Sofia Sans Extra Condensed", "Oswald", sans-serif; --accent-font: "Sofia Sans Extra Condensed", "Oswald", sans-serif; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 941px; height: 1672px; overflow: hidden; background: var(--paper); color: var(--ink); font-family: "Oswald", sans-serif; }
+  .stage { position: relative; width: 941px; height: 1672px; overflow: hidden; background: var(--paper); }
+
+  .photo { position: absolute; inset: 0 0 auto 0; height: 930px; overflow: hidden; }
+  .photo img { position: absolute; }
+  .photo img.auto { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; }
+  .photo::after { content: ""; position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(255,255,255,0) 66%, rgba(255,255,255,.82) 87%, #fff 99%); }
+
+  .brand { position: absolute; left: 40px; top: 44px; display: flex; align-items: center; gap: 10px; background: var(--acc); color: #fff;
+      font-weight: 700; font-size: 24px; letter-spacing: 2px; padding: 6px 14px 7px; border-radius: 4px; text-transform: uppercase; }
+
+  .panel { position: absolute; left: 40px; right: 40px; top: 856px; bottom: 36px; display: flex; flex-direction: column; align-items: center; }
+  h1 { font-family: var(--head); font-weight: 900; font-size: 150px; line-height: .86; letter-spacing: 1px; text-transform: uppercase; color: var(--ink); text-align: center; }
+  h2 { font-family: var(--accent-font); font-weight: 900; font-style: italic; font-size: 128px; line-height: .9; color: var(--acc); text-align: center; filter: url(#rough);
+      text-shadow: 0 0 14px color-mix(in srgb, var(--acc) 35%, transparent); margin-top: 4px; }
+
+  .pay { margin-top: 26px; border: 4px solid var(--acc); border-radius: 22px; padding: 12px 34px 14px; text-align: center; background: #fff;
+      box-shadow: 0 10px 30px color-mix(in srgb, var(--acc) 22%, transparent); }
+  .pay .l1 { font-family: var(--head); font-weight: 900; font-size: 76px; line-height: 1; letter-spacing: 1px; text-transform: uppercase; }
+  .pay .l2 { font-family: var(--head); font-weight: 900; font-size: 44px; line-height: 1.05; letter-spacing: 1.5px; text-transform: uppercase; }
+  b { font-weight: inherit; color: var(--acc); }
+  /* currency sign half-blurred: a full-strength sign next to an income figure is what ad review reacts to */
+  .cur { display: inline-block; filter: blur(1.8px); opacity: .6; margin-left: 2px; }
+
+  .block { margin-top: 26px; width: 100%; }
+  .note { margin-top: 10px; font-size: 19px; font-weight: 400; opacity: .6; text-align: center; }
+
+  .cta { margin-top: auto; align-self: stretch; margin-left: -40px; margin-right: -40px; height: 86px; background: var(--acc); color: #fff; display: grid; place-items: center;
+      font-family: var(--head); font-weight: 900; font-size: 50px; letter-spacing: 2px; text-transform: uppercase; transform: rotate(-1.2deg); filter: url(#roughbar); }
+
+  .ic { flex: none; width: 40px; height: 40px; border-radius: 10px; background: var(--acc); display: grid; place-items: center; }
+  .ic svg { width: 25px; height: 25px; stroke: #fff; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* checklist */
+  .check h3 { font-family: var(--head); font-weight: 900; font-size: 46px; letter-spacing: 1.5px; width: fit-content; margin: 0 auto 12px; text-transform: uppercase; }
+  .check ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 26px; padding: 0 20px; }
+  .check li { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 29px; text-transform: uppercase; line-height: 1; }
+  .check li:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; }
+
+  /* tiles */
+  .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .tile { display: flex; align-items: center; gap: 14px; border: 2px solid color-mix(in srgb, var(--acc) 45%, #fff); border-radius: 16px; padding: 14px 16px;
+      font-weight: 700; font-size: 30px; text-transform: uppercase; line-height: 1; background: color-mix(in srgb, var(--acc) 6%, #fff); }
+  .tile .ic { width: 50px; height: 50px; } .tile .ic svg { width: 30px; height: 30px; }
+
+  /* record */
+  .record { text-align: center; font-family: var(--head); font-weight: 900; font-size: 40px; letter-spacing: 1.5px; line-height: 1.05; text-transform: uppercase; }
+  .record .lbl { display: block; }
+  .record .big { display: inline-block; font-size: 78px; line-height: 1; margin-top: 4px; }
+  .row3 { display: flex; justify-content: center; gap: 0; margin-top: 18px; }
+  .row3 div { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 25px; text-transform: uppercase; line-height: 1.05; padding: 0 18px; }
+  .row3 div + div { border-left: 2px solid color-mix(in srgb, var(--acc) 35%, #fff); }
+
+  /* columns */
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center; }
+  .cols .pay { margin-top: 0; padding: 18px 18px; }
+  .cols .pay .l1 { font-size: 50px; display: inline-block; } .cols .pay .l2 { font-size: 36px; }
+  .cols ul { list-style: none; display: flex; flex-direction: column; gap: 15px; }
+  .cols li { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 31px; text-transform: uppercase; line-height: 1; }
+
+  /* icons */
+  .five { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; }
+  .five div { display: flex; flex-direction: column; align-items: center; gap: 10px; font-weight: 700; font-size: 22px; text-transform: uppercase; text-align: center; line-height: 1.05; padding: 0 4px; }
+  .five div + div { border-left: 2px solid color-mix(in srgb, var(--acc) 30%, #fff); }
+  .five .ic { width: 58px; height: 58px; border-radius: 50%; } .five .ic svg { width: 32px; height: 32px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <filter id="rough" x="-5%" y="-10%" width="110%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045 0.09" numOctaves="2" seed="4" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.018 0.32" numOctaves="3" seed="11" result="s"/>
+    <feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -7 0 0 0 5.4" result="sa"/>
+    <feComposite in="d" in2="sa" operator="in"/>
+  </filter>
+  <filter id="roughbar" x="-2%" y="-20%" width="104%" height="140%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.03 0.2" numOctaves="2" seed="7" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+<div class="stage">
+  <div class="photo"><img id="photo" alt=""></div>
+  <div class="brand" id="brand"></div>
+  <div class="panel" id="panel"></div>
+</div>
+<script>/*CONFIG*/</script>
+<script>
+// CFG = { brand, headline, subline, pay: [line1, line2], accent, currency, creative: {...}, photoUrl } is injected by render.mjs
+const I = {  // Lucide-style stroke icons
+  check: '<path d="M20 6 9 17l-5-5"/>',
+  cal: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+  head: '<path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/>',
+  lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+  cap: '<path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>',
+  coins: '<circle cx="9" cy="9" r="6"/><path d="M18 10.4a6 6 0 1 1-7.7 7.6"/>',
+  user: '<circle cx="12" cy="8" r="4.5"/><path d="M20 21a8 8 0 0 0-16 0"/>',
+  up: '<path d="M22 7 13.5 15.5 8.5 10.5 2 17"/><path d="M16 7h6v6"/>',
+  crown: '<path d="M3 18h18L19.5 8l-4.5 4-3-6-3 6-4.5-4z"/>',
+};
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const curRe = new RegExp('[' + (CFG.currency || '$€₴').replace(/[\]\\^-]/g, '\\$&') + ']', 'g');
+// text markup: *accent colour*, "|" = line break, currency signs are softened automatically
+const t = (s) => esc(s).replace(/\*([^*]+)\*/g, '<b>$1</b>').replace(/\|/g, '<br>').replace(curRe, (c) => `<span class="cur">${c}</span>`);
+const ic = (k) => `<span class="ic"><svg viewBox="0 0 24 24">${I[k] || I.check}</svg></span>`;
+const pair = (x, d) => (Array.isArray(x) ? x : [d, x]);  // item = "text" or ["icon", "text"]
+
+const c = CFG.creative;
+const head = `<h1>${t(CFG.headline)}</h1><h2>${t(CFG.subline)}</h2>`;
+const pay = `<div class="pay"><div class="l1">${t(CFG.pay[0])}</div><div class="l2">${t(CFG.pay[1])}</div></div>`;
+const cta = `<div class="cta"><span>${t(c.cta)}</span></div>`;
+const items = c.items || [];
+const L = {
+  checklist: () => head + pay + `<div class="block check"><h3>${t(c.title)}</h3><ul>${items.map((x) => `<li>${ic(pair(x, 'check')[0])}${t(pair(x)[1])}</li>`).join('')}</ul></div>`,
+  tiles: () => head + pay + `<div class="block tiles">${items.map((x) => `<div class="tile">${ic(pair(x, 'check')[0])}${t(pair(x)[1])}</div>`).join('')}</div>`,
+  record: () => head + pay + `<div class="block"><div class="record"><span class="lbl">${t(c.title)}</span><span class="big">${t(c.record)}</span></div>
+     <div class="row3">${items.map((x) => `<div>${ic(pair(x, 'check')[0])}${t(pair(x)[1])}</div>`).join('')}</div></div>`,
+  columns: () => head + `<div class="block cols">${pay}<ul>${items.map((x) => `<li>${ic(pair(x, 'check')[0])}${t(pair(x)[1])}</li>`).join('')}</ul></div>`,
+  icons: () => head + pay + `<div class="block five">${items.map((x) => `<div>${ic(pair(x, 'check')[0])}${t(pair(x)[1])}</div>`).join('')}</div>`,
+};
+if (!L[c.layout]) document.title = 'error unknown layout ' + c.layout;
+
+if (CFG.font === 'free') document.documentElement.classList.add('free');
+document.documentElement.style.setProperty('--acc', c.accent || CFG.accent || '#E8135F');
+document.getElementById('brand').textContent = CFG.brand;
+const img = document.getElementById('photo');
+if (c.photoWidth) Object.assign(img.style, { width: c.photoWidth + 'px', left: (c.photoX || 0) + 'px', top: (c.photoY || 0) + 'px' });
+else { img.className = 'auto'; if (c.photoFocus) img.style.objectPosition = c.photoFocus; }
+const panel = document.getElementById('panel');
+panel.innerHTML = L[c.layout]() + (c.note ? `<div class="note">${t(c.note)}</div>` : '') + cta;
+if (c.note) panel.querySelector('.block').appendChild(panel.querySelector('.note'));
+
+const sample = CFG.headline + CFG.subline + CFG.pay.join('') + c.cta;
+Promise.all([
+  document.fonts.load('900 40px "Sofia Sans Extra Condensed"', sample), document.fonts.load('italic 900 40px "Sofia Sans Extra Condensed"', sample),
+  document.fonts.load('400 40px "Oswald"', sample + (c.note || '') + JSON.stringify(c.items || '')),
+  document.fonts.load('900 40px "Head"', sample).catch(() => 0), document.fonts.load('italic 900 40px "Accent"', sample).catch(() => 0),
+  new Promise((ok, bad) => { img.onload = ok; img.onerror = () => bad('photo not found: ' + CFG.photoUrl); img.src = CFG.photoUrl; }),
+]).then(() => document.fonts.ready).then(() => {
+  // shrink any line that is wider than its box instead of letting it wrap
+  const FIT = [['h1, h2', () => 925], ['.pay .l1', (el) => (el.closest('.cols') ? el.parentElement.clientWidth - 16 : 753)],
+    ['.record .big, .check h3', () => 845], ['.cta span', () => 925]];
+  for (const [sel, max] of FIT) for (const el of document.querySelectorAll(sel)) {
+    let s = parseFloat(getComputedStyle(el).fontSize);
+    el.style.whiteSpace = 'nowrap';
+    while (el.scrollWidth > max(el) && s > 20) { s -= 2; el.style.fontSize = s + 'px'; }
+  }
+  // report to render.mjs: is the bottom bar still inside the poster (it is pushed down when the text above is too tall),
+  // and which headline font was really used
+  const bar = panel.lastElementChild;
+  const over = Math.round(bar.offsetTop + bar.offsetHeight - panel.clientHeight);
+  const loaded = (name) => [...document.fonts].some((f) => f.family.replace(/"/g, '') === name && f.status === 'loaded');
+  const druk = CFG.font !== 'free' && loaded('Head');
+  // without the web fonts Chrome falls back to a system font and the poster looks wrong without any error
+  if (!loaded('Oswald') || !(druk || loaded('Sofia Sans Extra Condensed'))) throw 'шрифти не завантажились, потрібен інтернет (fonts.googleapis.com)';
+  document.title = `done over=${over} font=${druk ? 'druk' : 'free'}`;
+}, (e) => { document.title = 'error ' + e; });
+</script>
+</body>
+</html>

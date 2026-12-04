@@ -1,0 +1,17 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>loading</title>
+<style>
+  /* 4:5 feed version (941x1176): the whole 9:16 poster, scaled to fit, over a blurred dark copy of itself */
+  * { margin: 0; } html, body { width: 941px; height: 1176px; overflow: hidden; background: #000; }
+  img { position: absolute; }
+  /* ponytail: plain CSS blur, scaled up so the soft edge stays outside the frame; the side strips are only filler */
+  #bg { inset: -80px; width: calc(100% + 160px); height: calc(100% + 160px); object-fit: cover; filter: blur(40px) brightness(.55); }
+  #fg { top: 0; left: 140px; width: 662px; height: 1176px; }
+</style>
+<img id="bg" alt=""><img id="fg" alt="">
+<script>
+const src = new URLSearchParams(location.search).get('src');
+let n = 0;
+for (const id of ['bg', 'fg']) { const i = document.getElementById(id); i.onload = () => { if (++n === 2) document.title = 'done'; }; i.onerror = () => { document.title = 'error poster not found'; }; i.src = src; }
+</script>
